@@ -1,0 +1,89 @@
+/* Hallmark · shape: book-led single page around one open ring · genre: editorial · theme: custom · job: book · idea: "Відкрите коло — сторінка без тісноти і страху, зібрана навколо кола NOVO" · vibe: "спокійно, просторо, ясно, по-львівськи стримано"
+ * paper: #FBFCFA · accent: #6CBE45 · display: Geologica · body: Onest · hero: велике відкрите кольцо з реальним фото центру, H1 заходить на поле кола · nav: липка світла шапка, 6 якорів + номер + Записатися · footer: світлий surface, юр. дані й ліцензія · imagery: client photos · signature: кольцо NOVO відкривається, стає «широким тунелем» і ділиться на «де ми» та «напишіть нам»
+ * axes: light/geometric-sans/chromatic-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · waive 39b · button.dx__trigger 76px · the examination switcher is a typeset column of names (concept.md «Діагностика»), each row a 36px display line, not a marketing button */
+/* Hallmark · waive 77 · section#kontakty «Запис і контакти» at 1440: two 420px rings (place__ring, border 3px) + hours rows and a 2rem phone line, about 900px tall · the mass is the two open «O» of NOVO, the page's signature (concept.md §5 «Signature», kontakty); the linter does not count a bordered ring as a visual, filling them with photos or a third box would close the ring the idea keeps open */
+/* Hallmark · answer F20 · ul.consult__list is a flowing typeset paragraph of 13 directions (concept.md «Консультації»: «переносы как в абзаце, без плиток»), not a grid; its rows follow the line length like prose, and the final 1440 capture ends on «Ревматологія Психіатрія Масаж» (3 items) · kept */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, the MRI photo on the client site could not be confirmed as their own, so the hero ring holds the real NOVO reception and the scanners are set in type */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/fonts/geologica-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/fonts/geologica-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/fonts/onest-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/fonts/onest-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* colour roles (concept.md § Дизайн-система) */
+  --color-bg: #FBFCFA;            /* paper */
+  --color-surface: #ECF2EC;       /* quiet surface between fields */
+  --color-deep: #174A2B;          /* primary deep field */
+  --color-text: #10291A;          /* ink */
+  --color-muted: #4B5E52;         /* muted text */
+  --color-accent: #6CBE45;        /* NOVO green: fills under ink, lines on deep; never text on light */
+  --color-accent-hover: #5DAF37;
+  --color-accent-ink: #10291A;    /* text on accent fills (6,71:1) */  /* accent, about 8 % darker for hover */
+  --color-on-deep: #FBFCFA;
+  --color-on-deep-muted: #CFE8C4;
+  --color-line: rgb(16 41 26 / 0.16);
+  --color-line-on-deep: rgb(207 232 196 / 0.28);
+  --color-deep-hover: #1F5A36;
+
+  /* type */
+  --font-display: "Geologica", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Onest", "Segoe UI", system-ui, sans-serif;
+  --fs-display: clamp(2.75rem, 1.6rem + 4.2vw, 5.5rem);   /* 44 → 88 */
+  --fs-h2: clamp(2.125rem, 1.55rem + 2.1vw, 3.5rem);      /* 34 → 56 */
+  --fs-h3: clamp(1.5rem, 1.3rem + 0.75vw, 2rem);          /* 24 → 32 */
+  --fs-lede: clamp(1.1875rem, 1.1rem + 0.3vw, 1.375rem);  /* 19 → 22 */
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem);/* 17 → 18 */
+  --fs-small: 0.9375rem;                                  /* 15 */
+
+  /* space, 4/8 rhythm */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px; --s-11: 160px;
+  --space: clamp(1.5rem, 0.4rem + 3.4vw, 3rem);          /* page gutter 24 → 48 */
+  --container: 1360px;
+  --section-y: clamp(4rem, 2rem + 6vw, 8rem);
+  --header-h: 72px;
+
+  /* shape */
+  --radius: 4px;
+  --radius-pill: 999px;
+  --tap: 44px;
+  --btn-h: 52px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 180ms;
+}
+@media (max-width: 767px) {
+  :root { --header-h: 64px; --dur: 300ms; }
+}

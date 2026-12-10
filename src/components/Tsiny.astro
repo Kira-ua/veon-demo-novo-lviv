@@ -1,0 +1,29 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { prices, priceDate, phoneMain, FUTURE } from "../data/site";
+---
+<section id="tsiny" class="prices" data-rec="UX-R005,G-R002" aria-labelledby="prices-title">
+  <div class="container prices__inner">
+    <div class="prices__side" data-reveal>
+      <h2 id="prices-title" class="h2">Ціни</h2>
+      <p class="prices__date">Прайс діє з {priceDate}</p>
+      <p class="prices__note">Кілька позицій з чинного прайсу центру, ціни в гривнях. Точну вартість вашого обстеження підтвердить адміністратор.</p>
+      <div class="prices__actions">
+        <a class="btn btn--primary" href={phoneMain.href}><Icon name="phone" /><span>Записатися</span></a>
+        <FutureLink note={FUTURE} class="prices__full">Повний прайс</FutureLink>
+      </div>
+    </div>
+    <table class="prices__table" data-reveal style="--reveal-delay:80ms">
+      <caption class="visually-hidden">Ціни на окремі обстеження, прайс діє з {priceDate}</caption>
+      <tbody>
+        {prices.map((p) => (
+          <tr>
+            <th scope="row">{p.name}</th>
+            <td><span class="num">{p.value}</span><span class="prices__cur"> грн</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

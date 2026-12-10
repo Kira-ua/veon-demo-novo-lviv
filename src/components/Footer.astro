@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/novo-logo.png";
+import FutureLink from "./FutureLink.astro";
+import { nav, futurePages, phoneMain, email, socials, legal, FUTURE } from "../data/site";
+---
+<footer class="site-footer" data-rec="UX-R006,S-R008">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="#top" class="site-footer__logo" aria-label="Медичний центр NOVO, на початок сторінки">
+        <Image src={logo} alt="" width={72} height={73} densities={[1, 2]} loading="lazy" />
+      </a>
+      <p class="site-footer__slogan">Любіть жити!</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Розділи">
+      <h2 class="site-footer__title">Розділи</h2>
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        {futurePages.map((p) => <li><FutureLink note={FUTURE}>{p}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Контакти</h2>
+      <ul>
+        <li><a href={phoneMain.href}>{phoneMain.label}</a></li>
+        <li><a href={email.href}>{email.label}</a></li>
+        {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Юридичні дані</h2>
+      <ul class="site-footer__legal">
+        <li>{legal.name}, неприбуткова організація</li>
+        <li>{legal.code}</li>
+        <li>{legal.license}</li>
+        <li>{legal.address}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© Медичний центр НОВО (NOVO)</p>
+    <FutureLink note={FUTURE}>Політика конфіденційності</FutureLink>
+  </div>
+</footer>

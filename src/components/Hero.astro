@@ -1,0 +1,49 @@
+---
+import { Picture } from "astro:assets";
+import reception from "../assets/reception.jpg";
+import MessengerMenu from "./MessengerMenu.astro";
+import Icon from "./Icon.astro";
+import { phoneMain, location } from "../data/site";
+interface Props { h1: string; }
+const { h1 } = Astro.props;
+const main = location;
+// keep «у Львові —» together so the dash never opens a line; the text stays exactly the H1
+const cut = h1.indexOf("у Львові —");
+const h1a = cut >= 0 ? h1.slice(0, cut) : h1;
+const h1b = cut >= 0 ? "у Львові —" : "";
+const h1c = cut >= 0 ? h1.slice(cut + h1b.length) : "";
+---
+<section id="hero" class="hero" data-rec="UX-R001,UX-R002,G-R001,M-R002" aria-labelledby="hero-title" data-hero>
+  <div class="hero__ring">
+    <span class="hero__line" aria-hidden="true"></span>
+    <figure class="hero__photo">
+      <Picture
+        src={reception}
+        formats={["avif", "webp"]}
+        widths={[480, 720, 1038]}
+        sizes="(max-width: 767px) 120vw, 52vw"
+        alt="Рецепція медичного центру NOVO з логотипом на стіні"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  </div>
+  <div class="container hero__inner">
+    <h1 id="hero-title" class="hero__title"><span class="hero__title-line">{h1a}<span class="nowrap">{h1b}</span>{h1c}</span></h1>
+    <p class="hero__lede">Неприбутковий медичний центр: широкий тунель МРТ, анестезіолог у команді й ціни з прайсу.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary hero__call only-wide" href="#kontakty">Записатися</a>
+      <a class="btn btn--primary hero__call only-narrow" href={phoneMain.href}>
+        <Icon name="phone" />
+        <span>Подзвонити</span>
+      </a>
+      <MessengerMenu class="hero__msg" />
+    </div>
+    <p class="hero__fact">
+      <span>{main.full.replace(", Львів, 79059", "")}</span>
+      <span>пн–сб 8:00–20:00</span>
+      <a class="hero__tel" href={phoneMain.href}>{phoneMain.label}</a>
+    </p>
+    <a class="link hero__prices" href="#tsiny">Подивитися ціни</a>
+  </div>
+</section>

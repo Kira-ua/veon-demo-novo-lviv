@@ -1,0 +1,25 @@
+---
+import Icon from "./Icon.astro";
+import { helpGroups, phoneMain, charitySite } from "../data/site";
+---
+<section id="novohelp" class="help" data-rec="UX-R003" aria-labelledby="help-title">
+  <div class="container help__inner">
+    <h2 id="help-title" class="h2 help__title" data-reveal>#NOVOhelp — благодійні програми</h2>
+    <p class="help__statement" data-reveal style="--reveal-delay:80ms">Оплата вашої послуги — прямий донат на благодійні програми NOVO.</p>
+    <div class="help__body">
+      <div class="help__who" data-reveal style="--reveal-delay:160ms">
+        <h3 class="help__sub">Безкоштовна й пільгова діагностика</h3>
+        <ul class="help__list">
+          {helpGroups.map((g) => <li>{g}</li>)}
+        </ul>
+      </div>
+      <div class="help__ask" data-reveal style="--reveal-delay:240ms">
+        <p>Знижки для військовослужбовців і учасників бойових дій діють в обмеженій кількості. Чи належить вам програма і чи є місця, уточнюйте за телефоном.</p>
+        <div class="help__actions">
+          <a class="btn btn--primary" href={phoneMain.href}><Icon name="phone" /><span>Уточнити за телефоном</span></a>
+          <a class="link link--deep" href={charitySite} target="_blank" rel="noopener">Сайт благодійних програм NOVO</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

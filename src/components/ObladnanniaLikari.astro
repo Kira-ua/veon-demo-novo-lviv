@@ -1,0 +1,60 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { FUTURE } from "../data/site";
+import voloshina from "../assets/doctors/voloshina.jpg";
+import matsievskyi from "../assets/doctors/matsievskyi.jpg";
+import nester from "../assets/doctors/nester.jpg";
+import kohut from "../assets/doctors/kohut.jpg";
+import vistak from "../assets/doctors/vistak.jpg";
+import syniavska from "../assets/doctors/syniavska.jpg";
+
+// Doctors and roles as published on the client's «Медперсонал» page; Павло Нестер — W-F003.
+const doctors = [
+  { img: voloshina, name: "Яна Волошина", role: "Керівник відділення радіології, лікар-рентгенолог" },
+  { img: matsievskyi, name: "Тарас Мацієвський", role: "Лікар-рентгенолог, експерт-консультант" },
+  { img: nester, name: "Павло Нестер", role: "Лікар-анестезіолог, в. о. медичного директора" },
+  { img: kohut, name: "Любомир Когут", role: "Лікар-ендоскопіст, кандидат медичних наук" },
+  { img: vistak, name: "Галина Вісьтак", role: "Лікар-педіатр" },
+  { img: syniavska, name: "Неля Синявська", role: "Лікар-кардіолог, лікар функціональної діагностики" },
+];
+// W-F004
+const equipment = [
+  { kind: "Магнітно-резонансний томограф", model: "GE Optima MR450w", spec: "1,5 Т, широкий тунель" },
+  { kind: "Комп'ютерний томограф", model: "Toshiba Aquilion Prime 160", spec: "КТ, зокрема під медикаментозним сном" },
+];
+---
+<section id="obladnannia-likari" class="team" data-rec="UX-R006" aria-labelledby="team-title">
+  <div class="container">
+    <div class="team__side">
+    <h2 id="team-title" class="h2 team__title">Обладнання та лікарі</h2>
+    <div class="team__equip">
+      {equipment.map((e) => (
+        <div class="team__machine">
+          <p class="team__kind">{e.kind}</p>
+          <p class="team__model">{e.model}</p>
+          <p class="team__spec">{e.spec}</p>
+        </div>
+      ))}
+    </div>
+    <p class="team__more"><FutureLink note={FUTURE}>Усі лікарі центру</FutureLink></p>
+    </div>
+    <ul class="team__grid">
+      {doctors.map((d) => (
+        <li class="doc">
+          <Picture
+            src={d.img}
+            formats={["avif", "webp"]}
+            widths={[280, 420, 560]}
+            sizes="(max-width: 767px) 45vw, (max-width: 1023px) 30vw, 20vw"
+            alt={`${d.name}, ${d.role.toLowerCase()}`}
+            loading="lazy"
+            class="doc__img"
+          />
+          <h3 class="doc__name">{d.name}</h3>
+          <p class="doc__role">{d.role}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

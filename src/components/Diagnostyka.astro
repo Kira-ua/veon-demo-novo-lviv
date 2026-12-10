@@ -1,0 +1,48 @@
+---
+// Switcher of examinations: a typeset column of names + one open answer field (desktop), an accordion (mobile).
+// Without JS every answer is shown under its name.
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { diagnostics, phoneMain, FUTURE } from "../data/site";
+---
+<section id="diagnostyka" class="dx" data-rec="UX-R005,SEO-R013" aria-labelledby="dx-title">
+  <div class="container">
+    <div class="dx__head">
+      <h2 id="dx-title" class="h2">Оберіть обстеження</h2>
+      <p class="dx__intro">Що це, як проходить і скільки коштує. Записатися можна одразу.</p>
+    </div>
+    <div class="dx__grid" data-dx>
+      {diagnostics.map((d, i) => (
+        <div class="dx__item" data-dx-item>
+          <h3 class="dx__name">
+            <button class="dx__trigger" type="button" id={`dx-t-${d.id}`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`dx-p-${d.id}`} data-dx-trigger>
+              <span>{d.name}</span>
+            </button>
+          </h3>
+          <div class="dx__panel" id={`dx-p-${d.id}`} role="region" aria-labelledby={`dx-t-${d.id}`} data-dx-panel>
+            <div class="dx__panel-inner">
+              <p class="dx__panel-title" aria-hidden="true">{d.name}</p>
+              <p class="dx__what">{d.what}</p>
+              <p class="dx__how">{d.how}</p>
+              {d.sleep && <p class="dx__sleep">Можливо під медикаментозним сном</p>}
+              <div class="dx__price">
+                {d.price ? (
+                  <dl>
+                    <div class="dx__price-row"><dt>{d.price.name}</dt><dd><span class="num">{d.price.value}</span> грн</dd></div>
+                    {d.price2 && <div class="dx__price-row"><dt>{d.price2.name}</dt><dd><span class="num">{d.price2.value}</span> грн</dd></div>}
+                  </dl>
+                ) : (
+                  <p class="dx__price-note">Вартість уточнюйте в адміністратора за телефоном.</p>
+                )}
+              </div>
+              <div class="dx__actions">
+                <a class="btn btn--primary" href={phoneMain.href}><Icon name="phone" /><span>Записатися</span></a>
+                <FutureLink note={FUTURE} class="dx__more">Детальніше</FutureLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

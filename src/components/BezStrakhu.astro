@@ -1,0 +1,29 @@
+---
+// The ring widens into the "wide tunnel": three facts around one open circle (W-F003, W-F004, W-F005).
+import MessengerMenu from "./MessengerMenu.astro";
+---
+<section id="bez-strakhu" class="calm" aria-labelledby="calm-title">
+  <div class="container calm__inner">
+    <div class="calm__ring" data-reveal>
+      <h2 id="calm-title" class="h2 calm__title">Без страху та стресу</h2>
+    </div>
+    <ul class="calm__facts">
+      <li class="calm__fact calm__fact--a" data-reveal style="--reveal-delay:80ms">
+        <h3 class="calm__fact-title">Медикаментозний сон</h3>
+        <p>МРТ і КТ в NOVO можна пройти під медикаментозним сном. Гастроскопія та колоноскопія — без страху та стресу.</p>
+      </li>
+      <li class="calm__fact calm__fact--b" data-reveal style="--reveal-delay:160ms">
+        <h3 class="calm__fact-title">Анестезіолог очолює команду</h3>
+        <p>Медичну команду центру очолює лікар-анестезіолог Павло Нестер, в.&nbsp;о. медичного директора. У центрі працюють і дитячі анестезіологи.</p>
+      </li>
+      <li class="calm__fact calm__fact--c" data-reveal style="--reveal-delay:240ms">
+        <h3 class="calm__fact-title">Широкий тунель МРТ</h3>
+        <p>Томограф GE Optima MR450w має широкий тунель: так зручніше дітям і людям з клаустрофобією.</p>
+      </li>
+    </ul>
+    <div class="calm__cta" data-reveal style="--reveal-delay:320ms">
+      <p class="calm__cta-text">Є запитання перед обстеженням? Напишіть нам у месенджер.</p>
+      <MessengerMenu label="Написати нам" />
+    </div>
+  </div>
+</section>

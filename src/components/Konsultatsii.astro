@@ -1,0 +1,17 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { directions, phoneMain, FUTURE } from "../data/site";
+---
+<section id="konsultatsii" class="consult" aria-labelledby="consult-title">
+  <div class="container consult__inner">
+    <div class="consult__head">
+      <h2 id="consult-title" class="h2">Консультації лікарів</h2>
+      <p class="consult__intro">Тринадцять напрямів: від супроводу вагітності до психіатрії. Сторінки напрямів з'являться в повній версії сайту, записатися можна вже зараз.</p>
+      <a class="btn btn--primary" href={phoneMain.href}><Icon name="phone" /><span>Записатися</span></a>
+    </div>
+    <ul class="consult__list">
+      {directions.map((d) => <li><FutureLink note={FUTURE}>{d}</FutureLink></li>)}
+    </ul>
+  </div>
+</section>

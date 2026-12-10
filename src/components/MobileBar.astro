@@ -1,0 +1,10 @@
+---
+// 390: one sticky contact bar, slides in after the first screen (UX-R002). Replaces floating buttons.
+import Icon from "./Icon.astro";
+import MessengerMenu from "./MessengerMenu.astro";
+import { phoneMain } from "../data/site";
+---
+<div class="mbar" data-rec="UX-R002" data-mbar>
+  <a class="btn btn--primary mbar__call" href={phoneMain.href}><Icon name="phone" /><span>Подзвонити</span></a>
+  <MessengerMenu up class="mbar__msg" />
+</div>

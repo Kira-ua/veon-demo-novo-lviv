@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Diagnostyka from "../components/Diagnostyka.astro";
+import BezStrakhu from "../components/BezStrakhu.astro";
+import Tsiny from "../components/Tsiny.astro";
+import ObladnanniaLikari from "../components/ObladnanniaLikari.astro";
+import Konsultatsii from "../components/Konsultatsii.astro";
+import Novohelp from "../components/Novohelp.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { socials } from "../data/site";
+
+// H1 — exactly as in design/concept.md (veon-concept)
+const h1 = "МРТ, КТ, УЗД та ендоскопія у Львові — зокрема під медикаментозним сном";
+const title = "МРТ, КТ, УЗД під медикаментозним сном у Львові — NOVO";
+const description = "Неприбутковий медцентр NOVO у Львові: МРТ, КТ, УЗД, ендоскопія, зокрема під медикаментозним сном. Ціни з прайсу, вул. Пилипа Орлика, 4.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  name: "Медичний центр NOVO",
+  legalName: "Благодійна установа «Медичний центр «Ново»»",
+  telephone: "+380973594595",
+  email: "office@novo.lviv.ua",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Пилипа Орлика, 4",
+    addressLocality: "Львів",
+    postalCode: "79059",
+    addressCountry: "UA",
+  },
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "08:00",
+    closes: "20:00",
+  }],
+  sameAs: socials.map((s) => s.href),
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="UX-R004,SEO-R001,SEO-R002,SEO-R003,SEO-R009">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero h1={h1} />
+  <Diagnostyka />
+  <BezStrakhu />
+  <Tsiny />
+  <ObladnanniaLikari />
+  <Konsultatsii />
+  <Novohelp />
+  <Kontakty />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
+<script>
+  import "../scripts/page.ts";
+</script>

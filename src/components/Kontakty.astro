@@ -1,0 +1,43 @@
+---
+// Two letters «O» of NOVO: the first ring is the confirmed location (route on the map),
+// the second ring is «Напишіть нам» — the messengers. Under each ring: hours / phones.
+import Icon from "./Icon.astro";
+import { location, phoneMain, phoneCity, messengers, messengerNumber, email } from "../data/site";
+---
+<section id="kontakty" class="contacts" aria-labelledby="contacts-title">
+  <div class="container">
+    <div class="contacts__head">
+      <h2 id="contacts-title" class="h2">Запис і контакти</h2>
+      <p class="contacts__intro">Зателефонуйте або напишіть у месенджер: адміністратор підбере зручний час.</p>
+    </div>
+    <div class="contacts__places">
+      <div class="place">
+        <h3 class="visually-hidden">Адреса: {location.full}</h3>
+        <a class="place__ring" href={location.map} target="_blank" rel="noopener">
+          <span class="place__short">{location.short}</span>
+          <span class="place__full">{location.full}</span>
+          <span class="place__route">Маршрут на карті <Icon name="arrow" size={18} /></span>
+        </a>
+        <dl class="place__hours">
+          {location.hours.map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}
+        </dl>
+      </div>
+      <div class="place">
+        <div class="place__ring place__ring--write">
+          <h3 class="place__short">Напишіть нам</h3>
+          <ul class="place__msg">
+            {messengers.map((m) => (
+              <li><a class="channel__msg-link" href={m.href} rel="noopener" target={m.href.startsWith("http") ? "_blank" : undefined}><Icon name={m.id} size={22} /><span>{m.label}</span></a></li>
+            ))}
+          </ul>
+          <p class="place__full">Viber і WhatsApp: <span class="nowrap">{messengerNumber}</span></p>
+        </div>
+        <ul class="place__lines">
+          <li><a class="channel__big" href={phoneMain.href}><Icon name="phone" size={24} />{phoneMain.label}</a></li>
+          <li><a class="channel__line" href={phoneCity.href}>{phoneCity.label}</a></li>
+          <li><a class="channel__line" href={email.href}><Icon name="mail" />{email.label}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

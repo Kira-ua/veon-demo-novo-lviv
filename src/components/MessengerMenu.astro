@@ -1,0 +1,22 @@
+---
+// «Написати»: a native <details> chooser (works without JS) with the client's real messengers.
+import Icon from "./Icon.astro";
+import { messengers } from "../data/site";
+interface Props { label?: string; tone?: "light" | "deep"; up?: boolean; class?: string; }
+const { label = "Написати", tone = "light", up = false, class: cls } = Astro.props;
+---
+<details class:list={["msg", `msg--${tone}`, { "msg--up": up }, cls]}>
+  <summary class:list={["btn", tone === "deep" ? "btn--ghost-deep" : "btn--ghost"]}>
+    <span>{label}</span>
+  </summary>
+  <ul class="msg__list" aria-label="Месенджери медичного центру">
+    {messengers.map((m) => (
+      <li>
+        <a class="msg__item" href={m.href} rel="noopener" target={m.href.startsWith("http") ? "_blank" : undefined}>
+          <Icon name={m.id} />
+          <span>{m.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>

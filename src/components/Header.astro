@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/novo-logo.png";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, phoneMain, phoneCity, messengers, futurePages, FUTURE } from "../data/site";
+---
+<header class="site-header" data-header data-rec="UX-R002,UX-R003,SEO-R010">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="Медичний центр NOVO, на початок сторінки">
+      <Image src={logo} alt="" width={48} height={49} densities={[1, 2]} loading="eager" />
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Головне меню" data-nav>
+      <ul class="site-nav__list">
+        {nav.map((item) => <li><a class="site-nav__link" href={item.href}>{item.label}</a></li>)}
+      </ul>
+      <div class="site-nav__extra">
+        <a class="site-nav__phone" href={phoneMain.href}><Icon name="phone" />{phoneMain.label}</a>
+        <a class="site-nav__phone" href={phoneCity.href}><Icon name="phone" />{phoneCity.label}</a>
+        <ul class="site-nav__msg" aria-label="Месенджери">
+          {messengers.map((m) => <li><a href={m.href} rel="noopener" target={m.href.startsWith("http") ? "_blank" : undefined}><Icon name={m.id} />{m.label}</a></li>)}
+        </ul>
+        <ul class="site-nav__future">
+          {futurePages.map((p) => <li><FutureLink note={FUTURE}>{p}</FutureLink></li>)}
+        </ul>
+      </div>
+    </nav>
+
+    <div class="site-header__actions">
+      <FutureLink note={FUTURE} class="site-header__lang">EN</FutureLink>
+      <a class="site-header__tel" href={phoneMain.href}>{phoneMain.label}</a>
+      <a class="btn btn--primary btn--sm site-header__cta" href="#kontakty">Записатися</a>
+      <a class="icon-btn site-header__call" href={phoneMain.href} aria-label={`Подзвонити: ${phoneMain.label}`}><Icon name="phone" size={22} /></a>
+      <button class="icon-btn site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger>
+        <span class="site-header__burger-open"><Icon name="menu" size={24} /></span>
+        <span class="site-header__burger-close"><Icon name="close" size={24} /></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+</header>
